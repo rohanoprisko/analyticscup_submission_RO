@@ -1,10 +1,58 @@
-# Analytics Cup Submission Rohan Oprisko
-Hunting in Packs, Pressure Strategies in the Final Third
+## Abstract
 
-In the modern game we have heard of gurgenpressing, heavy-metal football, the cholo bus and a plethora of other pressing strategies. This study aims to create models that properly evaluates the most effective ways to apply upfield pressure to differing formations and tactical structures.
+**Hunting in Packs: Pressure Strategies in the Final Third**
 
-This project employs the use of neural networks based of work by Joris Bekkers at unravelsports, to create a possibility score of pressing. This is with the aim to help coaches, video analysts and other analysts in identifying pressing situations and situations which coudl have gone better. As the modern game speeds up, especially with the ramping up of the number of games played it is crucial to better evaluate when it makes sense to press. This is not only a psychological benefit to have players know their effort is not in vain but also in terms of injury prevention as less high intensity runs are needed.
+#### Introduction
 
-The specific objectives of this project are to evaluate through neural networks when pressing strategies worked, and based on a training data set evaluate when our team shoudl have won the ball back.
+This study looks for ways to measure the most effective ways to apply pressure high up the pitch (in the attacking third). Dynamic event tags and pressing-intensity workflows already exist, but the approaches I found were either cross-sectional (a single moment in time) or dynamic yet hard to tie to a specific pressing situation. This project aims to close that gap.
 
-This analysis was done using open-source Skillcorner data. This means different teams were used in the training dataset, where it would be ideal to analyze a single team so the machine leraning model could learn the tendencies. However the results still convey the desired results.
+It builds on the graph neural network work of Joris Bekkers (unravelsports) to create a probability score for a press. The aim is to help coaches, video analysts and other analysts identify pressing situations, and situations that could have gone better. As the modern game speeds up and the number of matches played grows, it becomes more important to judge when pressing makes sense. Knowing that pressing efforts are well spent is a psychological benefit for players, and fewer wasted high-intensity runs also helps with injury prevention.
+
+The code provides a way to quickly identify high-quality pressing situations, predict their probability of success from previously trained data, and visualise what happened in the sequence. It combines a purpose-built ETL process with the machine learning approach published by Joris Bekkers, giving a fast way to find the pressure situations a team should review to increase its chances of winning the ball back.
+
+The specific objectives are to evaluate with neural networks when pressing strategies worked and, based on a training dataset, to evaluate when our team should have won the ball back.
+
+#### Methods
+
+This model is based on two workflows:
+
+1. An ETL process that identifies pressure situations in the final third using SkillCorner dynamic events data.
+2. A machine learning (neural network) process that scores the relative probability that a pressing situation leads to a ball win.
+
+The output of step 1 is joined to the tracking data from the same match, which identifies wins resulting from pressure, pressure in general, and other game situations.
+
+Given that there are 20 games with tracking data in this competition, instead of trying to build the perfect model I wanted to create good infrastructure that can be scaled.
+
+The analysis uses open-source SkillCorner data. This means different teams appear in the training dataset, whereas ideally a single team would be analysed so the model could learn that team's tendencies. The results nevertheless demonstrate the approach.
+
+#### Results
+
+I built a workflow that quickly identifies valuable pressing situations for coaching staff, video analysts and others to review. It is a prototype, but it speeds up the post-match analysis process.
+
+
+#### Videos
+
+**Video 1: Demonstration of Pressure Leading to Win**
+
+<!-- Paste the GitHub-hosted video URL for video 1 on its own line here -->
+
+**Video 2: Demonstration of the Highest Ranked Non Win Pressure situation Identifyied by the Machin Learning Model**
+
+<!-- Paste the GitHub-hosted video URL for video 2 on its own line here -->
+
+#### Conclusion
+
+The workflow can be a starting point for many further analyses and gives a fast, modifiable way to process this data. In my opinion it can be used to target specific teams and see how susceptible they are to pressing, and to analyse a single team over a season to see how it can win back more of the ball.
+
+I want to thank SkillCorner for making this data available. It was a pleasure to work with.
+
+##### How to run
+
+1. clone the main branch
+2. run pip install -f requirements.txt
+3. open submission.ipynb and run all cells
+
+
+
+
+

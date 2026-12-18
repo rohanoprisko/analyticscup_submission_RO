@@ -9,7 +9,7 @@ from torch_geometric.loader import DataLoader
 from unravel.classifiers import PyGLightningCrystalGraphClassifier
 import pytorch_lightning as pyl
 from pytorch_lightning.callbacks import ModelCheckpoint, EarlyStopping
-import function_lib_ac as flac
+from src.function_lib_ac import find_attacking_third_press_team_specific
 def create_model(game_oi,coordinates,flat_list, flat_oi):
     dataset = skillcorner.load_open_data(
     match_id=game_oi, include_empty_frames=False,coordinates=coordinates,only_alive=True)
@@ -122,7 +122,7 @@ def preparing_pred_dataset(game_oi,coordinates,team_num):
     )
     # TEAM = int(kpd2.data["ball_owning_team_id"].drop_nulls().first()) This is generic but not good for this example
     TEAM_INT= team_num
-    flat_oi2,flat2,df_starts=flac.find_attacking_third_press_team_specific(game_oi,TEAM_INT)
+    flat_oi2,flat2,df_starts=find_attacking_third_press_team_specific(game_oi,TEAM_INT)
     kpd2.data= kpd2.data.with_columns(pl.when(pl.col('frame_id').is_in(flat2)).then(pl.lit(1)).otherwise(pl.lit(0)).alias('flag_press_situation'))
     kpd2.data= kpd2.data.with_columns(pl.lit(1).alias('game_id'))
     # kpd2.data= kpd2.data.filter(pl.col('flag_press_situation')==1) ##Doiing this so we get situations which could have led to a ball win but did not.
