@@ -52,7 +52,9 @@ I want to thank SkillCorner for making this data available. It was a pleasure to
 2. run pip install -f requirements.txt
 3. open submission.ipynb and run all cells
 
+#### Explanation Video
 
+Found in main branch called analytics cup 2.0 sub.mp4
 
 
 
