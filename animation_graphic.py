@@ -2,24 +2,18 @@
 ##It creates an animation graphic of pressure on the ball something this project wanted to find more easily
 ### packages
 from kloppy import skillcorner
-from databallpy import get_game_from_kloppy
-from databallpy.visualize import plot_soccer_pitch, plot_tracking_data
-from databallpy.features.pitch_control import get_pitch_control_single_frame
 import pandas as pd
 # import accessible_space
 from unravel.soccer import PressingIntensity, KloppyPolarsDataset
 import polars as pl
 import matplotlib.pyplot as plt
-from unravel.soccer.dataset.kloppy_polars import Constant
 import  matplotlib.pyplot as plt
 import numpy as np
-from mplsoccer import VerticalPitch,Pitch
+from mplsoccer import VerticalPitch
 import seaborn as sns
 from matplotlib.animation import FuncAnimation
-from scipy.spatial import Delaunay
 import imageio_ffmpeg
 import matplotlib as mpl
-from datetime import timedelta
 def create_animation_graphic(save_path,start_min,start_sec,end_min,end_sec,def_period,game_oi):
     FILE_PATH = save_path
     coordinates = "secondspectrum"

@@ -1,7 +1,6 @@
 ## importing packages
 ### packages
 from kloppy import skillcorner
-import pandas as pd
 from unravel.soccer import KloppyPolarsDataset, SoccerGraphConverter
 import polars as pl
 from unravel.utils import add_graph_id_column, GraphDataset
@@ -11,8 +10,6 @@ from unravel.classifiers import PyGLightningCrystalGraphClassifier
 import pytorch_lightning as pyl
 from pytorch_lightning.callbacks import ModelCheckpoint, EarlyStopping
 import function_lib_ac as flac
-
-
 def create_model(game_oi,coordinates,flat_list, flat_oi):
     dataset = skillcorner.load_open_data(
     match_id=game_oi, include_empty_frames=False,coordinates=coordinates,only_alive=True)
@@ -113,8 +110,7 @@ def graphs_pred_model(graphs_by_game,out_path):
     print(test_results)
     return test_results
 
-def preparing_pred_dataset(game_oi,coordinates):
-    batch_size = 32
+def preparing_pred_dataset(game_oi,coordinates,team_num):
     dataset2 = skillcorner.load_open_data(
         match_id=game_oi, include_empty_frames=False,coordinates=coordinates,only_alive=True)
     print(dataset2.metadata.teams)
@@ -124,8 +120,9 @@ def preparing_pred_dataset(game_oi,coordinates):
     kpd2 = KloppyPolarsDataset(
         kloppy_dataset=dataset2,
     )
-    TEAM=kpd2.data['ball_owning_team_id'].first().astype(int)
-    flat_oi2,flat2,df_starts=flac.find_attacking_third_press_team_specific(game_oi,TEAM)
+    # TEAM = int(kpd2.data["ball_owning_team_id"].drop_nulls().first()) This is generic but not good for this example
+    TEAM_INT= team_num
+    flat_oi2,flat2,df_starts=flac.find_attacking_third_press_team_specific(game_oi,TEAM_INT)
     kpd2.data= kpd2.data.with_columns(pl.when(pl.col('frame_id').is_in(flat2)).then(pl.lit(1)).otherwise(pl.lit(0)).alias('flag_press_situation'))
     kpd2.data= kpd2.data.with_columns(pl.lit(1).alias('game_id'))
     # kpd2.data= kpd2.data.filter(pl.col('flag_press_situation')==1) ##Doiing this so we get situations which could have led to a ball win but did not.
@@ -141,9 +138,6 @@ def preparing_pred_dataset(game_oi,coordinates):
     )
     pred_graphs = conv_dummy.to_pytorch_graphs()
     pred_dataset = GraphDataset(graphs=pred_graphs, format="pyg")
-
-    # Create data loader for predictions
-    pred_loader = DataLoader(pred_dataset, batch_size=batch_size, shuffle=False)
     ####Parameters taken from work by Joris Bekkers
     # Model hyperparameters
     n_layers = 3
@@ -181,6 +175,8 @@ def preparing_pred_dataset(game_oi,coordinates):
             callbacks=[checkpoint_callback, early_stop_callback],
             log_every_n_steps=10,
         )
+    # Create data loader for predictions
+    pred_loader = DataLoader(pred_dataset, batch_size=batch_size, shuffle=False)
     # Get predictions
     predictions = trainer.predict(model, pred_loader)
 
@@ -197,11 +193,10 @@ def preparing_pred_dataset(game_oi,coordinates):
     })
     preds_df = preds_df.sort("y_hat")
     out = kpd2.data.join(preds_df, on=["period_id", "frame_id"], how="inner")
-    L = kpd2.settings.pitch_dimensions.pitch_length
-    W = kpd2.settings.pitch_dimensions.pitch_width
 
     df = kpd2.data
-    TEAM=kpd2.data['ball_owning_team_id'].first()
+    # TEAM=kpd2.data['ball_owning_team_id'].first() Same here
+    TEAM_STR= str(team_num)
     def attack_dir(team, period):
         gk = df.filter(
             (pl.col("team_id") == team)
@@ -215,8 +210,10 @@ def preparing_pred_dataset(game_oi,coordinates):
 
     direction = pl.DataFrame({
         "period_id": periods,
-        "dir": [attack_dir(TEAM, p) for p in periods],
+        "dir": [attack_dir(TEAM_STR, p) for p in periods],
     })
     print(direction)                                     
     dir1 = direction.filter(pl.col("period_id") == 1)["dir"][0]
-    return out,dir1
+    L = kpd2.settings.pitch_dimensions.pitch_length
+    W = kpd2.settings.pitch_dimensions.pitch_width
+    return out,dir1,df_starts,df,L,W

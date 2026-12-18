@@ -1,0 +1,29 @@
+# Core data analysis
+pandas>=2.0.0
+numpy>=1.24.0
+polars
+scipy
+
+# Soccer data libraries
+kloppy
+databallpy
+unravelsports          # imported as `unravel`
+mplsoccer
+# accessible-space     # only needed if you re-enable `import accessible_space`
+
+# Deep learning / graph neural networks
+torch
+torch-geometric
+pytorch-lightning      # imported as `pytorch_lightning`
+
+# Visualization and animation
+matplotlib>=3.7.0
+seaborn
+imageio-ffmpeg         # provides the ffmpeg binary used by matplotlib animations
+
+# Notebook support (IPython.display.Video, etc.)
+ipython
+ipykernel
+
+# If polars 2.x gives "binary is missing" or compatibility errors, pin the 1.x line instead:
+# polars<2

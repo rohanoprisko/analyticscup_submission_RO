@@ -1,25 +1,4 @@
-from kloppy import skillcorner
-import pandas as pd
-# import accessible_space
-from unravel.soccer import PressingIntensity, KloppyPolarsDataset, SoccerGraphConverter
 import polars as pl
-import matplotlib.pyplot as plt
-from unravel.soccer.dataset.kloppy_polars import Constant
-import  matplotlib.pyplot as plt
-import numpy as np
-from mplsoccer import VerticalPitch,Pitch
-import seaborn as sns
-from matplotlib.animation import FuncAnimation
-from scipy.spatial import Delaunay
-import imageio_ffmpeg
-import matplotlib as mpl
-from datetime import timedelta
-from unravel.utils import add_graph_id_column, GraphDataset
-import torch
-from torch_geometric.loader import DataLoader
-from unravel.classifiers import PyGLightningCrystalGraphClassifier
-import pytorch_lightning as pyl
-from pytorch_lightning.callbacks import ModelCheckpoint, EarlyStopping
 
 def find_attacking_third_press(game_id):
     base = ("https://raw.githubusercontent.com/SkillCorner/opendata/refs/heads/master/data/matches/"f"{game_id}/{game_id}")
