@@ -1,6 +1,6 @@
 ## Abstract
 
-**Hunting in Packs: Pressure Strategies in the Final Third**
+**Hunting in Packs: Pressing Strategies in the Final Third**
 
 #### Introduction
 
