@@ -34,11 +34,11 @@ I built a workflow that quickly identifies valuable pressing situations for coac
 
 **Video 1: Demonstration of Pressure Leading to Win**
 
-<!-- Paste the GitHub-hosted video URL for video 1 on its own line here -->
+https://github.com/user-attachments/assets/37518eb3-21ff-4c1b-9a9c-f81a7766345a
 
 **Video 2: Demonstration of the Highest Ranked Non Win Pressure situation Identifyied by the Machin Learning Model**
 
-<!-- Paste the GitHub-hosted video URL for video 2 on its own line here -->
+https://github.com/user-attachments/assets/b6d84699-0738-4905-810f-1c50a572c882
 
 #### Conclusion
 
@@ -46,7 +46,7 @@ The workflow can be a starting point for many further analyses and gives a fast,
 
 I want to thank SkillCorner for making this data available. It was a pleasure to work with.
 
-##### How to run
+#### How to run
 
 1. clone the main branch
 2. run pip install -f requirements.txt
