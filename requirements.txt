@@ -9,7 +9,6 @@ kloppy
 databallpy
 unravelsports          # imported as `unravel`
 mplsoccer
-# accessible-space     # only needed if you re-enable `import accessible_space`
 
 # Deep learning / graph neural networks
 torch
